@@ -136,7 +136,7 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {/* 3 */
                 /* 4 */
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y - Commons.ALIEN_SEPARATOR * i);
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);
                 this.aliens.add(alien);
             }
         }
@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {/* 1 */
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {/* 1 */
             /* 2 */
             inGame = false;
             timer.stop();
@@ -362,7 +362,7 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {/* 9 */
-                deaths++;/* 10 */
+                shot.die();/* 10 */
             } else {
                 this.shot.setY(y);/* 11 */
 
@@ -412,7 +412,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x != Commons.BORDER_LEFT && direction != 1) {/* 7 */
+            if (x <= Commons.BORDER_LEFT && direction != 1) {/* 7 */
 
                 direction = 1;/* 8 */
 
@@ -436,7 +436,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();/* 15 */
 
-                if (y > Commons.GROUND * Commons.ALIEN_HEIGHT) {/* 16 */
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {/* 16 */
                     inGame = false;/* 17 */
                     message = "Invasion!";
                 }
@@ -503,14 +503,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);/* 9 */
                     this.player.setImage(ii.getImage());
-                    this.shot.setDying(true);
+                    this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {/* 10 */
 
-                bomb.setY(bomb.getY() / Commons.BOMB_SPEED);/* 11 */
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);/* 11 */
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {/* 12 */
 

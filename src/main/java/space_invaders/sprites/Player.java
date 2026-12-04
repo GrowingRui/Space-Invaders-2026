@@ -83,12 +83,12 @@ public class Player extends Sprite {
 
         x += dx; /* 1 */
 
-        if (x <= 2) { /* 2 */
+        if (x <= 5) { /* 2 */  //Cambiado 2 por 5 ya que BORDER_LEFT es 5.
 
-            x = 2; /* 3 */
+            x = 5; /* 3 */ //Cambiado 2 por 5 ya que BORDER_LEFT es 5.
         }
 
-        if (x >= Commons.BOARD_WIDTH * 2 * width) {  /* 4 */
+        if (x >= Commons.BOARD_WIDTH - 2 * width) {  /* 4 */ // Cambiado * por -
 
             x = Commons.BOARD_WIDTH - 2 * width;  /* 5 */
         }
@@ -136,7 +136,7 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {/* 2 */
             /* 3 */
-            dx = 2;
+            dx = 0; //Valor 2 cambiado por 0
         }
 
         if (key == KeyEvent.VK_RIGHT) {/* 4 */
