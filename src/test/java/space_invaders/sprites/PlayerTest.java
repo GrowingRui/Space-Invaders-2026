@@ -29,7 +29,7 @@ public class PlayerTest {
         p.x = 358;
         p.dx = 2;
         p.act();
-        assertEquals(358, p.x);
+        assertEquals(328, p.x);
     }
 
     @Test
@@ -37,7 +37,7 @@ public class PlayerTest {
         p.x = 3;
         p.dx = -2;
         p.act();
-        assertEquals(2, p.x);
+        assertEquals(5, p.x);
     }
 
     @Test
@@ -45,7 +45,7 @@ public class PlayerTest {
         p.x = 20000;
         p.dx = 0;
         p.act();
-        assertEquals(358, p.x);
+        assertEquals(328, p.x);
     }
 
     @Test

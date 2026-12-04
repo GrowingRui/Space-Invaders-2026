@@ -125,10 +125,8 @@ public class Alien extends Sprite {
         private void initBomb(int x, int y) {
 
             setDestroyed(true);/* 1 */
-            if (x<= Commons.BOARD_WIDTH && y<= Commons.BOARD_HEIGHT) {/* 2 */
-                this.x += x;/* 3 */
-                this.y += y;
-            }
+            this.x += x;/* 3 */
+            this.y += y;
             if (x > Commons.BOARD_WIDTH){
                 this.x = Commons.BOARD_WIDTH;
             }
