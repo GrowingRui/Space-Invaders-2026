@@ -436,7 +436,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();/* 15 */
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {/* 16 */
+                if (y >= Commons.GROUND - Commons.ALIEN_HEIGHT) {/* 16 */  // Cambiado * por - y > por >=: hay invasión cuando el alien toca el suelo y >= 278
                     inGame = false;/* 17 */
                     message = "Invasion!";
                 }
