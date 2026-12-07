@@ -33,7 +33,7 @@ public class PlayerTest {
     }
 
     @Test
-    void testACTW2() {
+    void testACT2() {
         p.x = 3;
         p.dx = -2;
         p.act();
@@ -41,7 +41,7 @@ public class PlayerTest {
     }
 
     @Test
-    void testACTW3() {
+    void testACT3() {
         p.x = 20000;
         p.dx = 0;
         p.act();
