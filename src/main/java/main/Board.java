@@ -136,7 +136,7 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {/* 3 */
                 /* 4 */
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);   // Cambiado - por +, cada fila se coloca más abajo
                 this.aliens.add(alien);
             }
         }
@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {/* 1 */
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {/* 1 */  // Cambiado <= por >=, se gana al destruir los 24 aliens
             /* 2 */
             inGame = false;
             timer.stop();
@@ -362,7 +362,7 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {/* 9 */
-                shot.die();/* 10 */
+                shot.die();/* 10 */   // Cambiado deaths++ por shot.die(), el disparo que sale por arriba se elimina
             } else {
                 this.shot.setY(y);/* 11 */
 
@@ -412,7 +412,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) {/* 7 */
+            if (x <= Commons.BORDER_LEFT && direction != 1) {/* 7 */   // Cambiado != por <=, solo gira al llegar al borde izquierdo
 
                 direction = 1;/* 8 */
 
@@ -503,14 +503,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);/* 9 */
                     this.player.setImage(ii.getImage());
-                    this.player.setDying(true);
+                    this.player.setDying(true);     // Cambiado this.shot por this.player porque la bomba mata al jugador
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {/* 10 */
 
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);/* 11 */
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);/* 11 */   // Cambiado / por + porque la bomba cae
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {/* 12 */
 

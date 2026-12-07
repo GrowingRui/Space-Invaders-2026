@@ -44,8 +44,8 @@ public class Alien extends Sprite {
      * y su posición es válida dentro del tablero de juego.</dd></dl>
      */
      private void initAlien(int x, int y) {
-         this.x = x;
-         this.y = y;
+         this.x = x;   // se asigna la posición indicada antes de corregirla
+         this.y = y;   // se asigna la posición indicada antes de corregirla
          if (x> Commons.BOARD_WIDTH){/* 1 */
             this.x = Commons.BOARD_WIDTH;/* 2 */
         } if (x<0){/* 3 */
@@ -54,7 +54,7 @@ public class Alien extends Sprite {
             this.y = Commons.BOARD_HEIGHT;/* 6 */
         } if (y<0){/* 7 */
             this.y=0;/* 8 */
-        }
+        }  // eliminado el else final que sobrescribía las correcciones de x e y y no asignaba x cuando y < 0
          /* 10 */
         bomb = new Bomb(x, y);
 
@@ -125,18 +125,18 @@ public class Alien extends Sprite {
         private void initBomb(int x, int y) {
 
             setDestroyed(true);/* 1 */
-            this.x += x;/* 3 */
+            this.x += x;/* 3 */  // se asigna siempre la posición
             this.y += y;
-            if (x > Commons.BOARD_WIDTH){
+            if (x > Commons.BOARD_WIDTH){  // cada coordenada se corrige por separado
                 this.x = Commons.BOARD_WIDTH;
             }
             if (y > Commons.BOARD_HEIGHT){
                 this.y = Commons.BOARD_HEIGHT;
             }
-            if (x < 0){
+            if (x < 0){   // los valores negativos pasan a 0
                 this.x = 0;
             }
-            if (y < 0){
+            if (y < 0){  // los valores negativos pasan a 0
                 this.y = 0;
             }
             /* 5 */

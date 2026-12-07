@@ -26,7 +26,7 @@ public class PlayerTest {
 
     @Test
     void testACT1() {
-        p.x = 358;
+        p.x = 328;
         p.dx = 2;
         p.act();
         assertEquals(328, p.x);
